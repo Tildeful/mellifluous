@@ -1,4 +1,4 @@
-\pub fn play(id: String, position: f32, timestamp: u64) -> Option<std::process::Child> {
+pub fn play(id: String, position: f32, timestamp: u64) -> Option<std::process::Child> {
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .expect("Failed to get current timestamp")
