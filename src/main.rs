@@ -1,9 +1,3 @@
-// Mellifluous commands HAVE to be formatted as:
-// mellifluous-player <function> [<id>] mellifluous-end
-// where <function> is a string and <id> is an optional string.
-// this is why we have a modulescript to generate commands so you dont have to worry about formatting them correctly.
-// there is, of course, nothing stopping you from writing commands yourself, but make sure to check formatting.
-
 mod display;
 mod config;
 mod audio;
