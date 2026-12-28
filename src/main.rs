@@ -31,7 +31,8 @@ fn parse(line: &str) -> Option<PlayerCommand> {
                 eprintln!("CRITICAL WARNING: INVALID ID: {} CONTAINS CHARACTERS THAT COULD BE USED FOR PATH TRAVERSAL.", id); 
                 return None;
             }
-            let position = position.parse().ok()?;
+            let position: f32 = position.parse().ok()?;
+            if !position.is_finite() || position < 0.0 { return None;}
             let timestamp = timestamp.parse().ok()?;
             Some(PlayerCommand::Play { id: id.to_string(), position, timestamp })
         },
@@ -78,4 +79,88 @@ fn main() {
     if let Some(process) = audio_process.take() {
         audio::stop(process);
     }
+}
+
+#[test]
+fn rejects_negative_position() {
+    let input = "mellifluous-player play test -5 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn rejects_nan_position() {
+    let input = "mellifluous-player play test NaN 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn accepts_position_zero() {
+    let input = "mellifluous-player play test 0 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), Some(PlayerCommand::Play { id: "test".to_string(), position: 0.0, timestamp: 1798000000000 }));
+}
+
+#[test]
+fn rejects_negative_timestamp() {
+    let input = "mellifluous-player play test 0 -1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn rejects_nan_timestamp() {
+    let input = "mellifluous-player play test 0 NaN mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn accepts_realisitc_log() {
+    let input = "[ROBLOX LOG] [WEIRD OUTPUT OR WHATEVER ROBLOX DOES IDK] mellifluous-player play test 0 1798000000000 mellifluous-end [ROBLOX LOG] [WEIRD OUTPUT OR WHATEVER ROBLOX DOES IDK]";
+    assert_eq!(parse(input), Some(PlayerCommand::Play { id: "test".to_string(), position: 0.0, timestamp: 1798000000000 }));
+}
+
+#[test]
+fn rejects_infinite_position() {
+    let input = "mellifluous-player play test inf 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn rejects_infinite_timestamp() {
+    let input = "mellifluous-player play test 0 inf mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn rejects_bad_id() {
+    let input = "mellifluous-player play ../test 0 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn accepts_ordinary_command() {
+    let input = "mellifluous-player play test 0 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), Some(PlayerCommand::Play { id: "test".to_string(), position: 0.0, timestamp: 1798000000000 }));
+}
+
+#[test]
+fn rejects_no_id() {
+    let input = "mellifluous-player play 0 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn rejects_no_end_tag() {
+    let input = "mellifluous-player play test 0 1798000000000";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn rejects_no_start_tag() {
+    let input = "play test 0 1798000000000 mellifluous-end";
+    assert_eq!(parse(input), None);
+}
+
+#[test]
+fn accepts_stop() {
+    let input = "mellifluous-player stop mellifluous-end";
+    assert_eq!(parse(input), Some(PlayerCommand::Stop));
 }
