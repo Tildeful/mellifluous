@@ -8,8 +8,9 @@ mod display;
 mod config;
 mod audio;
 
+#[derive(Debug, PartialEq)]
 enum PlayerCommand {
-    Play(String),
+    Play { id: String, position: f32, timestamp: u64 },
     Stop,
 }
 
@@ -25,12 +26,14 @@ fn parse(line: &str) -> Option<PlayerCommand> {
 
     let parts: Vec<&str> = line.split_whitespace().collect();
     match parts.as_slice() {
-        ["play", id] => {
+        ["play", id, position, timestamp] => {
             if id.contains("..") || id.contains('/') || id.contains('\\') {
-                eprintln!("CRITICAL WARNING: Invalid ID: {} CONTAINS CHARACTERS THAT COULD BE USED FOR PATH TRAVERSAL.", id); 
+                eprintln!("CRITICAL WARNING: INVALID ID: {} CONTAINS CHARACTERS THAT COULD BE USED FOR PATH TRAVERSAL.", id); 
                 return None;
             }
-            Some(PlayerCommand::Play(id.to_string()))
+            let position = position.parse().ok()?;
+            let timestamp = timestamp.parse().ok()?;
+            Some(PlayerCommand::Play { id: id.to_string(), position, timestamp })
         },
         ["stop"] => Some(PlayerCommand::Stop),
         _ => None,
@@ -55,12 +58,12 @@ fn main() {
                 audio_process = None;
             }
             match command {
-                PlayerCommand::Play(id) => {
+                PlayerCommand::Play { id, position, timestamp } => {
                     if audio_process.is_some() {
                         eprintln!("Music is already playing. To prevent abuse, only the current track will be allowed to play until it is stopped.");
                         continue;
                     }
-                    audio_process = audio::play(id);
+                    audio_process = audio::play(id, position, timestamp);
                 },
                 PlayerCommand::Stop => {
                     if audio_process.is_some() {
