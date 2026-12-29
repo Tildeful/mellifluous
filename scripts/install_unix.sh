@@ -2,7 +2,8 @@
 set -e
 
 if ! command -v mpv >/dev/null 2>&1; then
-    echo '\nError: mellifluous is missing dependency "mpv". \nplease install before continuing (see https://github.com/tildeful/mellifluous#dependency)'
+    echo 'Error: mellifluous is missing dependency "mpv".'
+    echo 'please install before continuing (see https://github.com/tildeful/mellifluous#dependency)'
     exit 1
 fi
 
@@ -22,8 +23,8 @@ if ! command -v mellifluous >/dev/null 2>&1; then
 fi
 
 echo "--"
-echo "mellifluous installed :)\n"
-echo "tildeful corporation thanks you for your service \n"
-echo "see https://github.com/tildeful/mellifluous for further instruction \n"
-echo "and also you should close and reopen your terminal before running mellifluous \n"
+echo "mellifluous installed :)"
+echo "tildeful corporation thanks you for your service"
+echo "see https://github.com/tildeful/mellifluous for further instruction"
+echo "and also you should close and reopen your terminal before running mellifluous"
 echo "--"
