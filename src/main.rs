@@ -3,21 +3,12 @@ use std::time::Duration;
 
 mod audio;
 mod input;
+mod platform;
 
 #[derive(Debug, PartialEq)]
 enum PlayerCommand {
     Play { id: String, position: f32, timestamp: u64 },
     Stop,
-}
-
-fn sober_is_running() -> bool {
-    let Ok(output) = std::process::Command::new("flatpak")
-    .args(["ps", "--columns=application"])
-    .output()
-    else {
-        return false;
-    };
-    String::from_utf8_lossy(&output.stdout).contains("Sober")
 }
 
 fn parse(line: &str) -> Option<PlayerCommand> {
@@ -101,7 +92,7 @@ fn run(mut input: impl BufRead) {
             Ok(0) => {
                 if last_check.elapsed() >= std::time::Duration::new(5, 0) {
                     last_check = std::time::Instant::now();
-                    if ! sober_is_running() {
+                    if ! platform::roblox_is_running() {
                         break;
                     }
                 }
@@ -130,15 +121,13 @@ fn run(mut input: impl BufRead) {
     }
 }
 
-
 fn main() {
-    if ! sober_is_running() {
+    if ! platform::roblox_is_running() {
         eprintln!("mellifluous has nothing to attach to !! open roblox before running mellifluous");
         return;
     }
 
-    let dir = dirs::home_dir().expect("Failed to get home directory")
-    .join(".var/app/org.vinegarhq.Sober/data/sober/appData/logs");
+    let dir = platform::log_dir().expect("Error: failed to fetch roblox log directory");
     let path = input::newest_log(&dir).expect("No Roblox log found");
     let mut file = std::fs::File::open(path).expect("Failed to open log");
     
