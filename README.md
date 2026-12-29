@@ -2,15 +2,22 @@
 
 play outside music in [TRIA.os](https://www.roblox.com/games/6311279644/TRIA-os-Escape)
 
+**THIS VERSION (v1.1.0) ONLY RUNS ON LINUX VIA SOBER. MAC AND WINDOWS ARE COMING VERY VERY VERY SOON.**
+
+**NOTE: while reading this README, you will encounter linux terminology. to simplify:**
+
+- in file paths, `~` means your home directory (where your downloads and documents are).
+- `~/.config` is your operating system's application config directory. on mac it is `~/Library/Application Support` and on windows it is `%APPDATA%`
+
 ## what does it actually do
 
-mellifluous allows map makers to specify that their map is better played with another song. An example case of this is using a song that breaks roblox tos (copyright, swear words, etc). the map still has to use a remix, but players can get the intended experience of the full song with mellifluous. **mellifluous does not automatically fetch music. you must supply it with your own music files.**
+mellifluous allows map makers to specify that their map is better played with another song. An example case of this is using a song that isnt available on roblox (or in unique cases, it allows your map to have mashups like in gd!!). the map still has to use a remix, but players can get the intended experience of the full song with mellifluous. **mellifluous does not automatically fetch music. you must supply it with your own music files.**
 
 **NOTE: map makers still MUST include a remix/replacement song to give your map a shot at being verified.**
 
 ## usage
 
-**for map makers, see [For map makers](#for-map-makers)**
+**for map makers, see [For map makers](#for-map-makers) (still read this section too!!)**
 
 **something not working? see [something isnt working](#something-isnt-working)**
 
@@ -18,7 +25,7 @@ mellifluous allows map makers to specify that their map is better played with an
 
 ### dependency
 
-before installing or using mellifluous, you must install `mpv`. how to do this will depend on your OS/distro. 
+before installing or using mellifluous, you must install `mpv`. how to do this will depend on your OS/distro.
 
 #### linux
 
@@ -51,18 +58,29 @@ if for whatever reason you prefer not to use the script, you can [view it line b
 on windows:<br>
 IDK BRO IM SORRY ILL UPDATE THIS PART WHEN IT ACTUALLY WORKS ON WINDOWS
 
-### attaching the player to roblox
+### updating
 
-on linux:
+in your terminal, run:
 
 ```bash
-flatpak run org.vinegarhq.Sober 2>&1 | mellifluous
+cargo install --git https://github.com/tildeful/mellifluous
 ```
 
-on anything else:<br>
-good luck LOL its probably possible and is certainly coming in the actual release but for now only linux/sober is reallllly supported
+this will update regardless of operating system.
 
-ill make a wrapper at some point because thats Annoying but for now its that
+### attaching the player to roblox
+
+**NOTE: mellifluous will error if roblox is not open on your device.**
+
+Open roblox via a terminal or launcher, **wait for roblox to load**, then in your terminal run:
+
+```bash
+mellifluous
+```
+
+mellifluous will automatically close within 5 seconds of closing roblox.
+
+**mellifluous does not inject into or modify roblox in ANY way,** neither is it affiliated with or endorsed by roblox. We cant promise how roblox or tria will view it, so **use mellifluous at your own risk** although we sincerely believe that risk to be very minimal. **if roblox EVER decides to ban mellifluous, we will fully comply. this includes asking map makers to remove mellifluous, however we can reach them**
 
 ### files and stuff
 
@@ -71,6 +89,10 @@ the music files used by mellifluous are located at `~/Music/.mellifluous/` on li
 all mellifluous files must be `.mp3`. an example file might look like: `com.tildeful.Example_Map_Name.mp3`.
 
 remember that mellifluous does not automatically supply music for you, you are responsible for supplying the files yourself.
+
+### skipping songs
+
+don't want custom music for a certain map? put its SongID in `~/.config/mellifluous/exceptions.txt`. separate SongIDs with a new line. **mellifluous must be restarted after modifying `exceptions.txt`**
 
 ## for map makers
 
