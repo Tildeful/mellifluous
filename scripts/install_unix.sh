@@ -8,7 +8,8 @@ if ! command -v mpv >/dev/null 2>&1; then
 fi
 
 if ! command -v cargo >/dev/null 2>&1; then
-    echo "\nrust not installed, installing via rustup. \nyou may have to interact with your terminal here. (installing in 5 seconds)"
+    echo "rust not installed, installing via rustup."
+    echo "you may have to interact with your terminal here. (installing in 5 seconds)"
     sleep 5
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
     . "$HOME/.cargo/env"
