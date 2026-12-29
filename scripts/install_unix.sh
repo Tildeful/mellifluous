@@ -1,10 +1,26 @@
 #!/bin/sh
 set -e
 
+echo "hiiii welcome to the mellifluous installer :)"
+sleep 2
+
 if ! command -v mpv >/dev/null 2>&1; then
-    echo 'Error: mellifluous is missing dependency "mpv".'
-    echo 'please install before continuing (see https://github.com/tildeful/mellifluous#dependency)'
-    exit 1
+    if [ "$(uname -s)" = "Darwin" ]; then
+        echo "mpv not found, installing via brew"
+        if ! command -v brew >/dev/null 2>&1; then
+            echo "brew not found. install it from https://brew.sh, or install mpv yourself."
+            exit 1
+        fi
+        if ! brew install mpv; then
+            echo "mpv failed to install via brew. you will have to install it yourself."
+            exit 1
+        fi
+        echo "mpv installed!"
+    else
+        echo 'Error: mellifluous is missing dependency "mpv".'
+        echo 'please install before continuing (see https://github.com/tildeful/mellifluous#dependency)'
+        exit 1
+    fi
 fi
 
 if ! command -v cargo >/dev/null 2>&1; then

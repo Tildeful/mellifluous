@@ -2,7 +2,7 @@
 
 play outside music in [TRIA.os](https://www.roblox.com/games/6311279644/TRIA-os-Escape)
 
-**THIS VERSION (v1.1.0) ONLY RUNS ON LINUX VIA SOBER. MAC AND WINDOWS ARE COMING VERY VERY VERY SOON.**
+**v1.2.0: linux (sober), mac and windows\*!** windows is *mostly* working: mellifluous fails to exit with roblox, so close it with ctrl+c.
 
 **NOTE: while reading this README, you will encounter linux terminology. to simplify:**
 
@@ -25,27 +25,13 @@ mellifluous allows map makers to specify that their map is better played with an
 
 ### dependency
 
-before installing or using mellifluous, you must install `mpv`. how to do this will depend on your OS/distro.
-
-#### linux
-
-install mpv via your package manager
-
-#### mac
-
-install mpv with brew
-
-```bash
-brew install mpv
-```
-
-#### windows
-
-IDK YET
+mellifluous requires the `mpv` package. if you're on mac (with `homebrew`) or windows, it will install automatically. if you're on linux, you must install it through your distro's package manager. if you are on mac without `homebrew`, you are on your own to install `mpv`. consider installing `homebrew`
 
 ### installation
 
-on linux/mac:
+#### linux & mac
+
+run the install script via a terminal:
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/Tildeful/mellifluous/refs/heads/main/scripts/install_unix.sh | sh
@@ -53,12 +39,21 @@ curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/Tildeful/
 
 if for whatever reason you prefer not to use the script, you can [view it line by line](https://github.com/tildeful/mellifluous/blob/main/scripts/install_unix.sh) and run each line yourself.
 
-**NOTE: you can install mellifluous on mac, but it will not run. mac will be supported in the next major version.**
+#### windows
 
-on windows:<br>
-IDK BRO IM SORRY ILL UPDATE THIS PART WHEN IT ACTUALLY WORKS ON WINDOWS
+run the install script via a powershell terminal:<br>
+**do not run the script as administrator**
+
+```ps1
+irm https://raw.githubusercontent.com/tildeful/mellifluous/refs/heads/main/scripts/install_windows.ps1 | iex
+```
+
+
+if for whatever reason you prefer not to use the script, you can [view it line by line](https://github.com/tildeful/mellifluous/blob/main/scripts/install_windows.ps1) and run each line yourself.
 
 ### updating
+
+#### linux & mac
 
 in your terminal, run:
 
@@ -66,7 +61,13 @@ in your terminal, run:
 cargo install --git https://github.com/tildeful/mellifluous
 ```
 
-this will update regardless of operating system.
+#### windows
+
+in your terminal, rerun the install script:
+
+```ps1
+irm https://raw.githubusercontent.com/tildeful/mellifluous/refs/heads/main/scripts/install_windows.ps1 | iex
+```
 
 ### attaching the player to roblox
 
@@ -78,13 +79,15 @@ Open roblox via a terminal or launcher, **wait for roblox to load**, then in you
 mellifluous
 ```
 
-mellifluous will automatically close within 5 seconds of closing roblox.
+mellifluous will automatically close within 5 seconds of closing roblox.<br>
+<sub>**mellifluous will NOT automatically close on windows in the current version**</sub>
 
 **mellifluous does not inject into or modify roblox in ANY way,** neither is it affiliated with or endorsed by roblox. We cant promise how roblox or tria will view it, so **use mellifluous at your own risk** although we sincerely believe that risk to be very minimal. **if roblox EVER decides to ban mellifluous, we will fully comply. this includes asking map makers to remove mellifluous, however we can reach them**
 
 ### files and stuff
 
-the music files used by mellifluous are located at `~/Music/.mellifluous/` on linux and the equivalent home directory on other operating systems. most SongIDs should use the format: `tld.creatorsite.MapName`.
+the music files used by mellifluous are located at `~/Music/.mellifluous/` on linux and the equivalent home directory on other operating systems. most SongIDs should use the format: `tld.creatorsite.MapName`.<br>
+on windows, they should be located at `C:\Users\YourName\Music\.mellifluous\`.
 
 all mellifluous files must be `.mp3`. an example file might look like: `com.tildeful.Example_Map_Name.mp3`.
 
