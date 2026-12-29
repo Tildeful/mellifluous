@@ -18,7 +18,23 @@ mellifluous allows map makers to specify that their map is better played with an
 
 ### dependency
 
-before installing or using mellifluous, you must install `mpv`. how to do this will depend on your OS/distro. on most linux distros you can install `mpv` via your package manager.
+before installing or using mellifluous, you must install `mpv`. how to do this will depend on your OS/distro. 
+
+#### linux
+
+install mpv via your package manager
+
+#### mac
+
+install mpv with brew
+
+```bash
+brew install mpv
+```
+
+#### windows
+
+IDK YET
 
 ### installation
 
